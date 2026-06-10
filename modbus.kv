@@ -1,0 +1,79 @@
+MDScreen:
+
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 15
+
+        MDTextField:
+            id: ip
+            hint_text: "IP do servidor"
+            mode: "rectangle"
+
+        MDTextField:
+            id: porta
+            hint_text: "Porta"
+            mode: "rectangle"
+
+        MDTextField:
+            id: endereco
+            hint_text: "Endereço Modbus"
+            mode: "rectangle"
+
+        MDTextField:
+            id: valor
+            hint_text: "Valor (para escrita)"
+            mode: "rectangle"
+
+        # ---------------- TIPO ----------------
+        MDBoxLayout:
+            orientation: "horizontal"
+            spacing: 10
+            size_hint_y: None
+            height: "48dp"
+
+            MDRaisedButton:
+                text: "HR"
+                on_release: app.set_tipo("holding")
+
+            MDRaisedButton:
+                text: "Coil"
+                on_release: app.set_tipo("coil")
+
+            MDRaisedButton:
+                text: "Float"
+                on_release: app.set_tipo("float")
+
+            MDRaisedButton:
+                text: "Bit"
+                on_release: app.set_tipo("bit")
+
+        # ---------------- RECORRENTE ----------------
+        MDBoxLayout:
+            adaptive_height: True
+
+            MDCheckbox:
+                id: recorrente
+
+            MDLabel:
+                text: "Leitura recorrente"
+
+        # ---------------- BOTÕES ----------------
+        MDBoxLayout:
+            spacing: 10
+
+            MDRaisedButton:
+                text: "Conectar"
+                on_release: app.conectar()
+
+            MDRaisedButton:
+                text: "Ler"
+                on_release: app.ler()
+
+            MDRaisedButton:
+                text: "Escrever"
+                on_release: app.escrever()
+
+        MDLabel:
+            id: resultado
+            text: "Resultado"
